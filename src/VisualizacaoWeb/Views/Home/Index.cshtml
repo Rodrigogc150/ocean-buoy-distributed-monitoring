@@ -1,0 +1,74 @@
+﻿@model List<VisualizacaoWeb.Models.DadoSensor>
+
+<h2>📊 Dados Recebidos</h2>
+
+<!-- Filtro por Data (Ponto 5) -->
+<form method="get" asp-action="Index" style="margin-bottom: 20px;">
+    <label for="filtroData">Filtrar por Data:</label>
+    <input type="date" id="filtroData" name="filtroData" value="@ViewBag.FiltroData" />
+    <button type="submit">🔍 Filtrar</button>
+</form>
+
+<!-- Tabela com Scroll Vertical (Ponto 4) -->
+<div style="max-height: 400px; overflow-y: auto; border: 1px solid #ccc;">
+    <table border="1" cellpadding="5" style="width: 100%; border-collapse: collapse;">
+        <thead style="position: sticky; top: 0; background-color: #f2f2f2;">
+            <tr>
+                <th>WAVY ID</th>
+                <th>Sensor</th>
+                <th>Valor</th>
+                <th>Timestamp</th>
+            </tr>
+        </thead>
+        <tbody>
+            @foreach (var dado in Model)
+            {
+                <tr>
+                    <td>@dado.WavyID</td>
+                    <td>@dado.TipoSensor</td>
+                    <td>@dado.Valor</td>
+                    <td>@dado.Timestamp</td>
+                </tr>
+            }
+        </tbody>
+    </table>
+</div>
+
+<!-- Formulário para Pedido de Nova Análise (Ponto 6) -->
+<h3>🔍 Pedir Nova Análise</h3>
+<form method="post" asp-action="PedirAnalise" style="margin-bottom: 30px; border: 1px solid #ddd; padding: 15px;">
+    <div>
+        <label for="wavyId">WAVY ID:</label>
+        <input type="text" name="wavyId" required />
+    </div>
+    <div>
+        <label for="tipoSensor">Tipo de Sensor:</label>
+        <select name="tipoSensor" required>
+            <option value="Acelerometro">Acelerometro</option>
+            <option value="Giroscopio">Giroscopio</option>
+        </select>
+    </div>
+    <div>
+        <label for="dataInicio">Data Início:</label>
+        <input type="date" name="dataInicio" required />
+    </div>
+    <div>
+        <label for="dataFim">Data Fim:</label>
+        <input type="date" name="dataFim" required />
+    </div>
+    <button type="submit">📈 Analisar</button>
+</form>
+
+@if (ViewBag.Mensagem != null)
+{
+    <div style="padding:10px; border: 1px solid green; background-color: #e0ffe0; margin-bottom: 20px;">
+        @ViewBag.Mensagem
+    </div>
+}
+<p>
+    <a href="/Home/Graficos?wavyId=WAVY001&tipoSensor=Acelerometro">📈 Ver Gráfico WAVY001 – Acelerometro</a>
+</p>
+<p>
+    <a href="/Home/ListaAnalises">📋 Ver Lista de Análises</a>
+</p>
+

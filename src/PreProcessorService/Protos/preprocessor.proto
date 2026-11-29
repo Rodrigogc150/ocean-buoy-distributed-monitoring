@@ -1,0 +1,28 @@
+﻿syntax = "proto3";
+
+option csharp_namespace = "PreProcessorService";
+
+service PreProcessor {
+  rpc PreProcessData (DataRequest) returns (DataResponse);
+  rpc PedirAnaliseIntervalo (AnaliseRequest) returns (AnaliseResponse);
+}
+
+message DataRequest {
+  string RawData = 1;
+  string Format = 2;
+}
+
+message DataResponse {
+  string ProcessedData = 1;
+}
+
+message AnaliseRequest {
+  string WavyID = 1;
+  string TipoSensor = 2;
+  string DataInicio = 3;
+  string DataFim = 4;
+}
+
+message AnaliseResponse {
+  string Resultado = 1;
+}

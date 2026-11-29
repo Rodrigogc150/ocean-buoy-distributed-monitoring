@@ -1,0 +1,16 @@
+﻿syntax = "proto3";
+
+option csharp_namespace = "PreProcessorService";
+
+service PreProcessor {
+  rpc PreProcessData (DataRequest) returns (DataResponse);
+}
+
+message DataRequest {
+  string raw_data = 1;
+  string format = 2; // ex: "csv", "json", "xml", "text"
+}
+
+message DataResponse {
+  string processed_data = 1; // JSON formatado
+}

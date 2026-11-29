@@ -1,0 +1,8 @@
+{
+  "profiles": {
+    "Wavy": {
+      "commandName": "Project",
+      "commandLineArgs": "127.0.0.1 --multi2 --msgs3\r\n\r\n\r\n"
+    }
+  }
+}

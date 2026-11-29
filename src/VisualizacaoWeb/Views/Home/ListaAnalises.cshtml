@@ -1,0 +1,27 @@
+﻿@model List<VisualizacaoWeb.Models.Analises>
+
+<h2>📊 Lista de Análises</h2>
+
+<table border="1" cellpadding="5" style="width: 100%; border-collapse: collapse;">
+    <thead>
+        <tr>
+            <th>WAVY ID</th>
+            <th>Sensor</th>
+            <th>Tipo de Análise</th>
+            <th>Resultado</th>
+            <th>Timestamp</th>
+        </tr>
+    </thead>
+    <tbody>
+        @foreach (var a in Model)
+        {
+            <tr>
+                <td>@a.WavyID</td>
+                <td>@a.Sensor</td>
+                <td>@a.TipoAnalise</td>
+                <td>@a.Resultado</td>
+                <td>@a.Timestamp</td>
+            </tr>
+        }
+    </tbody>
+</table>

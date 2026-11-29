@@ -1,0 +1,14 @@
+# .NET build output
+bin/
+obj/
+*.user
+*.suo
+.vs/
+.vscode/
+# Runtime data
+*.sqlite
+dadosServidor.txt
+# Python
+__pycache__/
+*.pyc
+.venv/

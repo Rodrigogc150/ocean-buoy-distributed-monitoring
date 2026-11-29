@@ -1,0 +1,9 @@
+# Message broker used by the WAVY buoys (publishers) and the Aggregator (subscriber).
+# Management UI: http://localhost:15672  (guest / guest — local development only)
+services:
+  rabbitmq:
+    image: rabbitmq:3-management
+    container_name: ocean-rabbitmq
+    ports:
+      - "5672:5672"
+      - "15672:15672"

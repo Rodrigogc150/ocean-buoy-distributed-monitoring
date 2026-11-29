@@ -1,0 +1,69 @@
+﻿@model List<VisualizacaoWeb.Models.DadoSensor>
+
+@{
+    ViewData["Title"] = "Gráfico de Sensor";
+
+    var labels = string.Join(",", Model.Select(d => $"\"{d.Timestamp:HH:mm:ss}\""));
+    var valores = string.Join(",", Model.Select(d => d.Valor.ToString(System.Globalization.CultureInfo.InvariantCulture)));
+
+    var wavyIds = (List<string>)ViewBag.WavyIds;
+    var sensores = (List<string>)ViewBag.Sensores;
+}
+
+<h2>📈 Evolução dos Valores – @ViewBag.TipoSensor de @ViewBag.WavyID</h2>
+
+<!-- Formulário de filtro -->
+<form method="get" asp-action="Graficos" style="margin-bottom: 20px; border: 1px solid #ddd; padding: 15px;">
+    <div style="margin-bottom: 10px;">
+        <label for="wavyId">WAVY ID:</label>
+        <select name="wavyId" required>
+            @foreach (var id in wavyIds)
+            {
+                <option value="@id" selected="@(ViewBag.WavyID == id ? "selected" : null)">@id</option>
+            }
+        </select>
+    </div>
+    <div style="margin-bottom: 10px;">
+        <label for="tipoSensor">Tipo de Sensor:</label>
+        <select name="tipoSensor" required>
+            @foreach (var s in sensores)
+            {
+                <option value="@s" selected="@(ViewBag.TipoSensor == s ? "selected" : null)">@s</option>
+            }
+        </select>
+    </div>
+    <button type="submit">🔍 Atualizar Gráfico</button>
+</form>
+
+<!-- Gráfico -->
+@if (Model.Any())
+{
+    <canvas id="grafico" width="800" height="400"></canvas>
+
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+    <script>
+        const ctx = document.getElementById('grafico').getContext('2d');
+        const chart = new Chart(ctx, {
+            type: 'line',
+            data: {
+                labels: [@Html.Raw(labels)],
+                datasets: [{
+                    label: '@ViewBag.TipoSensor',
+                    data: [@Html.Raw(valores)],
+                    borderWidth: 2,
+                    fill: false,
+                    borderColor: 'blue'
+                }]
+            },
+            options: {
+                scales: {
+                    y: { beginAtZero: true }
+                }
+            }
+        });
+    </script>
+}
+else
+{
+    <p style="color: red;">⚠️ Não foram encontrados dados para @ViewBag.WavyID e @ViewBag.TipoSensor.</p>
+}
